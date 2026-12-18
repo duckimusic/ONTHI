@@ -1,243 +1,1205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 9 English — Mid-Term Revision Quiz</title>
-<style>
-:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--text:#edf2ff;--muted:#a9b5cc;--line:#2b3955;--accent:#9b8cff;--good:#39c98a;--bad:#ff737d;--warn:#f4c96b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#18213b 0,#0b1020 55%);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:34px 20px 22px;max-width:1050px;margin:auto}h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:0 0 10px;letter-spacing:-1.2px}header p{color:var(--muted);margin:0}.tag{display:inline-block;color:#c9c2ff;border:1px solid #51468a;background:#211d42;padding:5px 10px;border-radius:999px;font-size:12px;margin-bottom:14px}
-.shell{max-width:1050px;margin:auto;padding:0 20px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5;padding:12px 0;background:#0b1020eF;backdrop-filter:blur(12px)}
-button{border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--accent);color:#100e22}button.secondary{background:#25314b;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
-.progress-wrap{height:8px;background:#202c43;border-radius:20px;overflow:hidden;flex:1;min-width:100px}.progress{height:100%;width:0;background:linear-gradient(90deg,#8d7cff,#46d5b0);transition:width .2s}
-.stats{font-size:13px;color:var(--muted);white-space:nowrap}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.tab{background:#18233a;border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:9px}.tab.active{background:#332d60;color:#fff;border-color:#7568c5}
-.section{margin:22px 0 12px;font-size:18px}.section small{font-size:12px;color:var(--muted);font-weight:500}
-.card{background:linear-gradient(145deg,#151f34,#11192b);border:1px solid var(--line);border-radius:16px;padding:19px;margin:12px 0;box-shadow:0 10px 35px #0002}
-.qhead{display:flex;gap:12px;align-items:flex-start}.num{flex:none;background:#28234d;color:#c8c0ff;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800}.qtitle{font-weight:650;flex:1}.type{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.option{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#1a2740;color:var(--text);border:1px solid #2d3c59;padding:12px;border-radius:10px;font-weight:500}.option:hover{border-color:#8275db}.option.selected{border-color:var(--accent);background:#29244c}.letter{font-weight:800;color:#b9afff;min-width:18px}
-input.answer{width:100%;margin-top:13px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#0d1526;color:var(--text);font:inherit}
-.reading{background:#0e1729;border:1px solid #2b3955;border-radius:12px;padding:16px;margin:14px 0;color:#d5def1;white-space:pre-line}.reading summary{cursor:pointer;color:#c9c2ff;font-weight:700}
-.feedback{margin-top:12px;padding:11px 13px;border-radius:9px;font-size:13px;background:#1c2940;color:var(--muted)}.feedback.good{border:1px solid #276b53;color:#a8f0d0}.feedback.bad{border:1px solid #78414a;color:#ffc0c4}.feedback.manual{border:1px solid #705b2e;color:#f5d995}
-.answerkey{display:none;margin-top:9px;color:#b9c7df;font-size:13px}.answerkey.show{display:block}
-.hidden{display:none!important}.result{padding:20px;border:1px solid #4c4385;background:#1d1a3b;border-radius:16px;margin:18px 0}.result strong{font-size:28px}
-/* Student Modal Overlay */
-.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(7,11,22,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:100}
-.modal{background:#121a2d;border:1px solid var(--line);border-radius:20px;padding:30px;width:90%;max-width:450px;box-shadow:0 20px 50px rgba(0,0,0,0.5)}
-.modal h2{margin-top:0;color:#fff;font-size:24px}
-.modal p{color:var(--muted);font-size:14px;margin-bottom:20px}
-.form-group{margin-bottom:15px}
-.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#c9c2ff}
-.form-group input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1526;color:var(--text);font:inherit}
-.student-badge{background:#1f2942;padding:6px 12px;border-radius:8px;font-size:13px;color:#b9afff;display:inline-block;margin-bottom:10px}
-footer{color:var(--muted);font-size:12px;margin-top:30px}
-@media(max-width:650px){.options{grid-template-columns:1fr}.card{padding:15px}.toolbar{gap:7px}.stats{width:100%}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Grammar Quest: Platformer Edition</title>
+  <style>
+    :root {
+      --bg: #0f1a28;
+      --panel: #192c3b;
+      --panel-dark: #10202c;
+      --border: #496573;
+      --gold: #ffd166;
+      --mint: #70e1c1;
+      --rose: #ff7185;
+      --text: #f5f0dc;
+      --muted: #b9c6c9;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    header, .stats, .region-bar, .touch-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-shadow: 0 3px 0 #09121c;
+    }
+
+    .pill {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 13px;
+      box-shadow: 0 3px 0 #09121c;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      transition: transform .08s ease, filter .12s ease, border-color .12s ease;
+    }
+
+    button:active:not(:disabled) { transform: translateY(2px); }
+
+    .primary {
+      background: linear-gradient(180deg, #ffe08a 0%, #ffd166 100%);
+      color: #1f2b34;
+      border: 2px solid #e0a92d;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #9f7012;
+    }
+
+    .primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .secondary {
+      background: #274152;
+      color: #fff;
+      border: 2px solid #567382;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 3px 0 #0b1620;
+    }
+
+    .secondary:hover:not(:disabled) { border-color: var(--gold); }
+
+    .region-bar {
+      justify-content: flex-start;
+    }
+
+    .region-btn {
+      flex: 1;
+      min-width: 150px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      box-shadow: 0 4px 0 #09121c;
+    }
+
+    .region-btn.active {
+      border-color: var(--gold);
+      background: #213a4d;
+      box-shadow: 0 4px 0 #8a6310, 0 0 0 1px #ffd16644;
+    }
+
+    .region-btn .ico { font-size: 24px; }
+    .region-btn small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #10202c;
+      border: 2px solid #355060;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--gold));
+      transition: width .35s ease;
+    }
+
+    .game-shell {
+      position: relative;
+      width: 100%;
+      border: 4px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d1722;
+      box-shadow: 0 10px 0 #081018;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(320px, 54vh, 470px);
+      image-rendering: pixelated;
+    }
+
+    .hud-tip {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(10, 20, 30, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #e6f1f2;
+      pointer-events: none;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 17, 27, 0.78);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 20;
+    }
+
+    .hidden { display: none !important; }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 100%;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #1d3446 0%, #142634 100%);
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 0 #071018, 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .card.center { text-align: center; max-width: 560px; }
+
+    .card h1 {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: clamp(22px, 4vw, 32px);
+      letter-spacing: 1px;
+    }
+
+    .card p {
+      color: #d0dcde;
+      line-height: 1.55;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--mint);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .q-stem-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+
+    #qStem {
+      font-size: clamp(16px, 2.3vw, 20px);
+      line-height: 1.45;
+      font-weight: 700;
+      color: #fffdf5;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .answer-btn {
+      background: #244052;
+      border: 2px solid #4d6f80;
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 12px;
+      min-height: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      box-shadow: 0 3px 0 #0c1822;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #2c4e63;
+    }
+
+    .answer-btn:disabled { opacity: 0.96; cursor: default; }
+    .answer-btn.correct { background: #1a5c4f !important; border-color: var(--mint) !important; }
+    .answer-btn.wrong { background: #653143 !important; border-color: var(--rose) !important; }
+
+    .spk {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .spk:hover { background: rgba(255, 209, 102, 0.3); }
+
+    #qFeedback {
+      margin-top: 12px;
+      min-height: 36px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #eaf2f2;
+      background: rgba(9, 18, 28, 0.45);
+      border: 1px solid #355060;
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    #qNote {
+      margin-top: 7px;
+      font-size: 12px;
+      color: #ffe0a3;
+      line-height: 1.45;
+    }
+
+    .q-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .touch-controls {
+      justify-content: space-between;
+      padding-top: 2px;
+    }
+
+    .dpad {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 4px 0 #09121c;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .ctrl-btn.jump {
+      background: #23495c;
+      border-color: var(--mint);
+      color: var(--mint);
+      padding: 12px 28px;
+    }
+
+    .ctrl-btn.pressed {
+      transform: translateY(3px);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    @media (max-width: 640px) {
+      .answers { grid-template-columns: 1fr; }
+      .region-btn { min-width: 100%; }
+      .card { padding: 14px; }
+      .ctrl-btn { padding: 13px 18px; }
+    }
+  </style>
 </head>
 <body>
+  <main>
+    <header>
+      <div class="logo">⚔ GRAMMAR QUEST: PLATFORMER</div>
+      <div class="stats">
+        <span class="pill">⭐ XP <b id="xp">0</b></span>
+        <span class="pill">❤️ Lives <b id="lives">5</b></span>
+        <span class="pill">💎 Crystals <b id="gems">0</b></span>
+        <button class="secondary" id="soundToggle" aria-pressed="true">🔊 SOUND ON</button>
+      </div>
+    </header>
 
-<!-- Student Info Modal -->
-<div id="modalOverlay" class="modal-overlay">
- <div class="modal">
-  <h2>Welcome to the Quiz</h2>
-  <p>Please enter your details before starting the revision practice.</p>
-  <div class="form-group">
-   <label for="studentName">Full Name:</label>
-   <input type="text" id="studentName" placeholder="e.g., Nguyen Van A" required>
-  </div>
-  <div class="form-group">
-   <label for="studentClass">Class / Group:</label>
-   <input type="text" id="studentClass" placeholder="e.g., Grade 9A" required>
-  </div>
-  <button id="startBtn" style="width:100%;margin-top:10px;padding:12px;">Start Quiz</button>
- </div>
-</div>
+    <div class="region-bar" id="regionBar">
+      <button class="region-btn active" data-g="0">
+        <span class="ico">🌲</span>
+        <span><b>Soundwood</b><small>Pronunciation · 7 quests</small></span>
+      </button>
+      <button class="region-btn" data-g="1">
+        <span class="ico">🏔️</span>
+        <span><b>Stresspeak</b><small>Word stress · 6 quests</small></span>
+      </button>
+      <button class="region-btn" data-g="2">
+        <span class="ico">🏰</span>
+        <span><b>Grammarkeep</b><small>Multiple choice · 28 quests</small></span>
+      </button>
+    </div>
 
-<header>
- <span class="tag">GLOBAL SUCCESS · UNITS 1–3 · ACADEMIC YEAR 2026–2027</span>
- <h1>Grade 9 English<br>Mid-Term Revision Quiz</h1>
- <p>Full practice set from the uploaded revision outline · Questions 1–83</p>
-</header>
+    <div class="progress-wrap" aria-label="Region progress">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
 
-<div class="shell">
- <div id="userInfoBar" class="hidden" style="margin-bottom:15px;">
-  <span class="student-badge" id="displayStudentInfo"></span>
- </div>
- 
- <div class="toolbar">
-  <button id="checkBtn">Submit & Send Results</button>
-  <button class="secondary" id="revealBtn">Show answer key</button>
-  <button class="secondary" id="resetBtn">Reset</button>
-  <!-- Developer Autofill Button -->
-  <button class="secondary" id="devFillBtn" style="border-color:#7568c5; color:#c9c2ff;" title="Developer Autofill">⚡ Dev Autofill</button>
-  
-  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
-  <span class="stats" id="stats">0 / 83 answered</span>
- </div>
+    <div class="game-shell">
+      <canvas id="game"></canvas>
+      <div class="hud-tip" id="hudTip">A/D or ←/→ Move · W/↑/Space Jump · Touch a glowing Crystal Gate!</div>
 
- <div class="tabs" id="tabs">
-  <button class="tab active" data-filter="all">All questions</button>
-  <button class="tab" data-filter="mc">Multiple choice (1–55)</button>
-  <button class="tab" data-filter="written">Written practice (56–83)</button>
-  <button class="tab" data-filter="unanswered">Unanswered</button>
- </div>
- <div id="quiz"></div>
- <div id="result" class="result hidden"></div>
- <footer>
-  Source coverage: every question visible in the uploaded file (1–83). Submitting records your name, class, score, and individual answers directly to your teacher's email inbox.
- </footer>
-</div>
+      <!-- Start Overlay -->
+      <div class="overlay" id="startOverlay">
+        <div class="card center">
+          <h1>THE LOST KNOWLEDGE CRYSTALS</h1>
+          <p>Run, jump, and collect bonus XP stars across <b>Soundwood</b>, <b>Stresspeak</b>, and <b>Grammarkeep</b>. Shatter every glowing <b>Knowledge Gate</b> by answering all 41 English practice challenges!</p>
+          <p style="font-size:12px;color:#ffe0a3;">Controls: <b>A/D</b> or <b>←/→</b> to run · <b>W/↑/Space</b> to jump · On-screen buttons supported</p>
+          <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <button class="primary" id="startBtn">▶ START ADVENTURE</button>
+          </div>
+          <p style="font-size:12px;margin-top:12px;">41 questions · Pronunciation · Word stress · Multiple choice</p>
+        </div>
+      </div>
 
-<script>
-const DATA = {"mc": [[1, "Phonetics", "Choose the word whose underlined part differs in pronunciation.", ["advice", "facility", "artisan", "attract"], null], [2, "Phonetics", "Choose the word whose underlined part differs in pronunciation.", ["park", "fast", "around", "cart"], null], [3, "Phonetics", "Choose the word whose underlined part differs in pronunciation.", ["cent", "craft", "culture", "counsellor"], null], [4, "Phonetics", "Choose the word whose underlined part differs in pronunciation.", ["due", "dust", "suburb", "study"], null], [5, "Phonetics", "Choose the word whose underlined part differs in pronunciation.", ["close", "local", "model", "post"], null], [6, "Stress", "Choose the word with a different primary stress pattern.", ["counsellor", "suburb", "pottery", "tradition"], null], [7, "Stress", "Choose the word with a different primary stress pattern.", ["facility", "attraction", "artisan", "priority"], null], [8, "Stress", "Choose the word with a different primary stress pattern.", ["preserve", "publish", "manage", "suffer"], null], [9, "Stress", "Choose the word with a different primary stress pattern.", ["adolescence", "liveable", "physical", "regular"], null], [10, "Stress", "Choose the word with a different primary stress pattern.", ["community", "emotional", "concentration", "environment"], null], [11, "Vocabulary & Grammar", "Tay Ho village in Hue is a famous tourist ______ known for its traditional conical hat making.", ["attract", "attraction", "attractive", "attractively"], "B"], [12, "Vocabulary & Grammar", "The brave firefighters rushed into the burning building to ______ out the fire immediately.", ["put", "stop", "bring", "prevent"], "A"], [13, "Vocabulary & Grammar", "Elena submitted her English assignment long before the ______ date.", ["recent", "due", "time", "old"], "B"], [14, "Vocabulary & Grammar", "They wrap the final product in two layers of leaves to preserve its ______.", ["noise", "darkness", "fragrance", "distance"], "C"], [15, "Vocabulary & Grammar", "Would you mind ______ the heavy table for me?", ["carry", "carrying", "to carry", "carried"], "B"], [16, "Vocabulary & Grammar", "School counsellors can give students valuable advice ______ managing stress.", ["on", "with", "at", "for"], "A"], [17, "Vocabulary & Grammar", "The ______ you work, the ______ successful you get.", ["harder; more", "hard; more", "harder; most", "hardest; more"], "A"], [18, "Vocabulary & Grammar", "Lan asked her mother where ______ out with her classmates at weekends.", ["hang", "hanging", "to hang", "hung"], "C"], [19, "Vocabulary & Grammar", "Local artisans try hard to ______ their traditional crafts for future generations.", ["destroy", "preserve", "ignore", "forget"], "B"], [20, "Vocabulary & Grammar", "It is necessary to decide whether we should ______ priority to work or study.", ["make", "do", "give", "take"], "C"], [21, "Vocabulary & Grammar", "Bat Trang is one of the most famous ______ villages in Viet Nam.", ["pottery", "silk", "conical hat", "lantern"], "A"], [22, "Vocabulary & Grammar", "When we aren't at home, our kind neighbors ______ our dog.", ["look for", "take care of", "hand out", "put off"], "B"], [23, "Vocabulary & Grammar", "Doing physical exercise releases endorphins, which help ______ anxiety and depression.", ["increase", "reduce", "cause", "create"], "B"], [24, "Vocabulary & Grammar", "Using smartphones right before bedtime can disturb sleep because of ______ light.", ["blue", "red", "green", "yellow"], "A"], [25, "Vocabulary & Grammar", "Millbrook is a very ______ town with clean air and friendly residents.", ["live", "liveable", "life", "lived"], "B"], [26, "Vocabulary & Grammar", "Choose the word CLOSEST in meaning to “fragrance”.", ["unpleasant smell", "pleasant smell", "bad taste", "soft touch"], "B"], [27, "Vocabulary & Grammar", "Choose the word CLOSEST in meaning to “sufficient”.", ["enough", "rare", "short", "light"], "A"], [28, "Vocabulary & Grammar", "Choose the word OPPOSITE in meaning to “take care of”.", ["look after", "ignore", "search for", "guard"], "B"], [29, "Vocabulary & Grammar", "Choose the word OPPOSITE in meaning to “limited”.", ["restricted", "reduced", "increased", "controlled"], "C"], [30, "Vocabulary & Grammar", "Choose the word CLOSEST in meaning to “guidance”.", ["money", "advice", "food", "punishment"], "B"], [31, "Communication", "Mai: “Would you like me to open the window for you?” — Nam: ______", ["Yes, please. That would be great.", "Not at all.", "I beg your pardon.", "You're welcome."], "A"], [32, "Communication", "Phong: “How about visiting Van Phuc silk village this Saturday?” — Linh: ______", ["That sounds like a great idea!", "No, I don't care.", "Yes, I do.", "You're right."], "A"], [33, "Communication", "Nick: “I am feeling very stressed about the upcoming exams.” — Counsellor: ______", ["You should create a study schedule and take breaks.", "That's fine.", "Never mind.", "Congratulations!"], "A"], [34, "Communication", "Linh: “Would you mind showing me how to make a pottery vase?” — Artisan: ______", ["Not at all. I'd be happy to help.", "Yes, I would.", "No, thanks.", "You are welcome."], "A"], [35, "Communication", "Hoa: “Thank you for helping us clean up the neighborhood park.” — Minh: ______", ["It's my pleasure.", "You're wrong.", "Yes, let's.", "No problem at all."], null], [36, "Error Identification", "Identify the part that needs correction: “It is necessary to decide whether we should give priority to work or study.”", ["A. do (instead of give)", "B. to", "C. or", "D. No error"], null], [37, "Error Identification", "Identify the part that needs correction: “The harder you study, the higher marks you will achieve.”", ["A. The more hard → harder", "B. the higher", "C. will achieve", "D. No error"], null], [38, "Error Identification", "Identify the part that needs correction: “Linh wondered what to do to stop to argue with her older sister.”", ["A. what to do", "B. stop to argue", "C. older sister", "D. No error"], "B"], [39, "Error Identification", "Identify the part that needs correction: “We got around Bat Trang pottery village by bicycle last weekend.”", ["A. got around", "B. by bicycle", "C. last weekend", "D. No error"], "D"], [40, "Error Identification", "Identify the part that needs correction: “Tay Ho village is a fame tourist attraction in Hue City.”", ["A. fame", "B. attraction", "C. Hue City", "D. No error"], "A"], [41, "Cloze Reading — Passage 1", "Visitors can see the weaving process ______ in the local workshops.", ["directly", "direct", "direction", "director"], "A"], [42, "Cloze Reading — Passage 1", "Local artisans try hard to ______ their traditional techniques.", ["preserve", "destroy", "replace", "forget"], "A"], [43, "Cloze Reading — Passage 1", "Tourists learn about the cultural ______ of the craft.", ["heritage", "building", "distance", "problem"], "A"], [44, "Cloze Reading — Passage 1", "Making silk is a way to build community ______ among residents.", ["spirit", "noise", "conflict", "anxiety"], "A"], [45, "Cloze Reading — Passage 1", "Van Phuc silk village is definitely a place of interest you ______ miss.", ["shouldn't", "must", "can", "should"], "A"], [46, "Cloze Reading — Passage 2", "Experts advise students to give ______ to their health.", ["priority", "money", "trouble", "punishment"], "A"], [47, "Cloze Reading — Passage 2", "Students should submit assignments before the ______ date.", ["due", "old", "past", "recent"], "A"], [48, "Cloze Reading — Passage 2", "Talking to a school ______ or parents can provide valuable guidance.", ["counsellor", "doctor", "artisan", "firefighter"], "A"], [49, "Cloze Reading — Passage 2", "Physical activities help release endorphins and reduce ______.", ["anxiety", "happiness", "pleasure", "strength"], "A"], [50, "Cloze Reading — Passage 2", "Enough rest allows the mind to ______ and stay sharp.", ["recharge", "suffer", "increase", "disturb"], "A"], [51, "Reading Comprehension", "What is the primary focus of the passage about adolescence and healthy habits?", ["The history of traditional craft villages.", "Essential habits for teenagers to maintain health and manage stress.", "How to become a school counsellor.", "The negative effects of sports on young children."], "B"], [52, "Reading Comprehension", "Why is regular physical exercise recommended for teenagers?", ["It helps teens earn extra money.", "It releases endorphins that reduce anxiety and stress.", "It allows teens to stay up late without getting tired.", "It completely replaces the need for a balanced diet."], "B"], [53, "Reading Comprehension", "What does “sufficient” mean in paragraph 2?", ["inadequate", "enough", "excessive", "rare"], "B"], [54, "Reading Comprehension", "Why does using smartphones late at night disturb sleep?", ["Blue light affects melatonin production and sleep patterns.", "Smartphones make too much noise.", "Teens spend too much money on apps.", "It prevents physical growth."], "A"], [55, "Reading Comprehension", "Which statement is NOT supported by the passage?", ["Teenagers need between 8 and 10 hours of sleep each night.", "School counsellors can help students manage academic pressure.", "Consuming excessive fast food is recommended for mental focus.", "Physical exercise strengthens both body and mind."], "C"]], "written": [[56, "Sentence Rearrangement", "on / can give / School counsellors / students / valuable advice / managing stress.", "School counsellors can give students valuable advice on managing stress."], [57, "Sentence Rearrangement", "to preserve / try hard / Local artisans / their / traditional crafts.", "Local artisans try hard to preserve their traditional crafts."], [58, "Sentence Rearrangement", "Bat Trang pottery village / We / got around / last weekend / by bicycle.", "We got around Bat Trang pottery village by bicycle last weekend."], [59, "Sentence Rearrangement", "The / hard / you / study, / the / high / marks / you / achieve.", "The harder you study, the higher marks you achieve."], [60, "Sentence Rearrangement", "asked / Lan / where / to hang out / her sister / with.", "Lan asked where to hang out with her sister."], [61, "Sentence Rearrangement", "rushing / The firefighters / into / put out / the burning house / to / the fire.", "The firefighters were rushing into the burning house to put out the fire."], [62, "Sentence Rearrangement", "give / It / to / is / necessary / priority / health / to.", "It is necessary to give priority to health."], [63, "Sentence Rearrangement", "long before / submitted / Her assignment / Elena / the due date.", "Elena submitted her assignment long before the due date."], [64, "Sentence Rearrangement", "releasing / Exercise / helps / endorphins / stress / to reduce.", "Exercise helps reduce stress by releasing endorphins."], [65, "Sentence Rearrangement", "community spirit / Millbrook / a strong sense of / boasts / among residents.", "Millbrook boasts a strong sense of community spirit among residents."], [66, "Word Form", "Tay Ho village is a famous tourist ______ known for conical hat making. (ATTRACT)", "attraction"], [67, "Word Form", "The ______ try hard to preserve traditional weaving techniques. (ARTISAN)", "artisans"], [68, "Verb Form", "Would you mind ______ (carry) this heavy box for the elderly?", "carrying"], [69, "Word Form", "The harder they work, the ______ (successful) they get.", "more successful"], [70, "Word Form", "Teenagers should learn how to manage stress ______. (EFFECTIVE)", "effectively"], [71, "Verb Form", "We ______ (visit) Bat Trang pottery village last weekend.", "visited"], [72, "Word Form", "Doing volunteer work builds a sense of ______ among youths. (RESPONSIBLE)", "responsibility"], [73, "Verb Form", "Using smartphones late at night ______ (disturb) sleep patterns.", "disturbs"], [74, "Verb Form", "Linh wondered what ______ (do) to stop arguing with her sister.", "to do"], [75, "Word Form", "Millbrook is a very ______ (live) town with beautiful landscapes.", "liveable"], [76, "Sentence Transformation", "“Where can I hang out with my sister?” Lan asked. → Lan asked where ______.", "to hang out with her sister"], [77, "Sentence Transformation", "“What should I do to stop arguing with my sister?” Linh wondered. → Linh wondered what ______.", "to do to stop arguing with her sister"], [78, "Sentence Transformation", "Wear a warm coat or you may catch a cold. (come down) → If you do not wear a warm coat, ______.", "you may come down with a cold"], [79, "Sentence Transformation", "As you study harder, you achieve higher marks. → The harder ______.", "you study, the higher marks you achieve"], [80, "Sentence Transformation", "When my parents are away, our neighbors look after our cat. → When my parents are away, our neighbors take ______.", "care of our cat"], [81, "Sentence Transformation", "The brave firefighters rushed into the house to extinguish the fire. → The brave firefighters rushed into the house to put ______.", "out the fire"], [82, "Sentence Transformation", "It is necessary to give priority to health over work. → We should ______.", "give priority to health over work"], [83, "Sentence Transformation", "Elena submitted her assignment much earlier than the deadline. → Elena submitted her assignment long before ______.", "the deadline"]], "passages": [{"title": "Passage 1 — Preserving Traditional Crafts", "text": "Van Phuc village in Ha Noi is famous for its traditional silk weaving craft. The village has a long history of making high-quality silk, which is well-known for its lightness and durability. Visitors can see the weaving process (41) ______ in the local workshops. The craftsmen use natural dyes to give the threads vibrant colours. Despite the development of modern industry, local artisans try hard to (42) ______ their traditional techniques. Every year, thousands of tourists visit Van Phuc to buy silk products and learn about the cultural (43) ______ of the craft. Making silk is not only a source of income but also a way to build community (44) ______ among residents. If you have a chance to visit Ha Noi, Van Phuc silk village is definitely a place of interest you (45) ______ miss."}, {"title": "Passage 2 — Stress Management in Adolescence", "text": "Adolescence is a time of rapid physical and emotional growth. Teenagers often face academic pressure and personal challenges, which can lead to high stress levels. To manage stress effectively, experts advise students to give (46) ______ to their health. First, they should plan their study time well so that they can submit assignments before the (47) ______ date. Second, talking to a school (48) ______ or parents can provide valuable guidance when feeling overwhelmed. Third, participating in physical activities like playing sports helps release endorphins and reduce (49) ______. Finally, taking enough rest and avoiding blue light from screens before sleeping allows the mind to (50) ______ and stay sharp."}, {"title": "Reading Comprehension — Healthy Habits in Adolescence", "text": "Adolescence is a crucial stage of human development where teenagers undergo significant physical and psychological transformations. During this period, developing healthy habits is essential for both academic performance and overall well-being.\\n\\nAccording to health experts, teenagers should focus on three foundational pillars: balanced nutrition, regular physical activity, and adequate sleep. Firstly, a healthy diet rich in fresh fruits, vegetables, proteins, and whole grains provides essential nutrients for brain function. Conversely, excessive consumption of fast food and sugary beverages can lead to fatigue and obesity. Secondly, engaging in sports or aerobic exercise for at least 60 minutes daily stimulates the brain to release endorphins—chemicals that reduce feelings of stress and anxiety. Thirdly, sufficient sleep is vital for memory consolidation and emotional balance. Most teenagers require 8 to 10 hours of quality sleep per night. However, late-night smartphone usage exposes eyes to blue light, which suppresses melatonin production and disrupts sleep patterns.\\n\\nIn addition, when teenagers experience academic pressure, turning to school counsellors or trusted family members can offer practical strategies to manage stress. Balancing study time with creative hobbies in a liveable community environment ensures teens grow into happy and responsible adults."}]};
+      <!-- Question Overlay -->
+      <div class="overlay hidden" id="quizOverlay">
+        <div class="card">
+          <div class="q-top">
+            <span id="qRegion">SOUNDWOOD</span>
+            <span id="qCounter">GATE 1 / 7</span>
+          </div>
+          <div class="q-stem-row">
+            <div id="qStem"></div>
+            <button class="secondary" id="speakQ" title="Read question aloud">🔈 LISTEN</button>
+          </div>
+          <div class="answers" id="qAnswers"></div>
+          <div id="qFeedback">Choose your answer to shatter the Knowledge Gate!</div>
+          <div id="qNote"></div>
+          <div class="q-actions">
+            <span style="font-size:11px;color:#a8bec2;">🔊 Click any speaker icon for en-US pronunciation</span>
+            <button class="primary" id="qNext" disabled>CONTINUE →</button>
+          </div>
+        </div>
+      </div>
 
-const letters=["A","B","C","D"];
-const quiz=document.getElementById("quiz");
-const states={};
-let filter="all",checked=false,keysVisible=false;
-let studentInfo = { name: "", group: "" };
+      <!-- End Overlay -->
+      <div class="overlay hidden" id="endOverlay">
+        <div class="card center">
+          <h1>🏆 QUEST COMPLETE!</h1>
+          <p id="endResult"></p>
+          <button class="primary" id="playAgainBtn" style="margin-top:10px;">↻ PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
 
-// Handle student modal startup
-document.getElementById("startBtn").addEventListener("click", () => {
-  const nameInput = document.getElementById("studentName").value.trim();
-  const classInput = document.getElementById("studentClass").value.trim();
-  if(!nameInput || !classInput) {
-    alert("Please enter both your name and class/group.");
-    return;
-  }
-  studentInfo.name = nameInput;
-  studentInfo.group = classInput;
-  document.getElementById("displayStudentInfo").textContent = `Student: ${studentInfo.name} (${studentInfo.group})`;
-  document.getElementById("userInfoBar").classList.remove("hidden");
-  document.getElementById("modalOverlay").classList.add("hidden");
-  render();
-});
+    <div class="touch-controls">
+      <div class="dpad">
+        <button class="ctrl-btn" id="btnLeft" aria-label="Move Left">◀ LEFT</button>
+        <button class="ctrl-btn" id="btnRight" aria-label="Move Right">RIGHT ▶</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="secondary" id="quickGateBtn" title="Jump straight to the next active gate">⚡ Next Gate</button>
+        <button class="ctrl-btn jump" id="btnJump" aria-label="Jump">▲ JUMP</button>
+      </div>
+    </div>
+  </main>
 
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function answered(id){return !!(states[id] && states[id].value && states[id].value.trim());}
-function updateStats(){
- const total=DATA.mc.length+DATA.written.length;
- const count=[...DATA.mc,...DATA.written].filter(q=>answered(q[0])).length;
- document.getElementById("stats").textContent=`${count} / ${total} answered`;
- document.getElementById("progress").style.width=`${count/total*100}%`;
-}
-function passageFor(n){if(n>=41&&n<=45)return DATA.passages[0];if(n>=46&&n<=50)return DATA.passages[1];if(n>=51&&n<=55)return DATA.passages[2];return null}
+  <script>
+    // EXACT 41 English Practice Questions (verbatim)
+    const Q = [
+      {"section": "Pronunciation", "stem": "Choose the word whose -ed ending is pronounced differently.", "opts": ["cooked", "grilled", "shaped", "jumped"], "ans": 1, "note": "“Grilled” ends in /d/; the others end in /t/.", "unscored": false},
+      {"section": "Pronunciation", "stem": "Choose the word whose -ed ending is pronounced differently.", "opts": ["looked", "kissed", "called", "stopped"], "ans": 2, "note": "“Called” ends in /d/; the others end in /t/.", "unscored": false},
+      {"section": "Pronunciation", "stem": "Choose the word whose -ed ending is pronounced differently.", "opts": ["invited", "loved", "used", "cleaned"], "ans": 0, "note": "“Invited” ends in /ɪd/; the others normally end in /d/.", "unscored": false},
+      {"section": "Pronunciation", "stem": "Choose the word whose underlined letter is pronounced differently.", "opts": ["popular", "home", "before", "doctor"], "ans": null, "note": "This item may be ambiguous: “home” and “before” can have different vowel sounds from the other choices, depending on accent and the exact underlined letter.", "unscored": true},
+      {"section": "Pronunciation", "stem": "Choose the word whose underlined part is pronounced differently.", "opts": ["brush", "push", "ensure", "refuse"], "ans": 3, "note": "The final s in “refuse” is /z/; the highlighted sounds in the others are /ʃ/.", "unscored": false},
+      {"section": "Pronunciation", "stem": "Choose the word whose -s ending is pronounced differently.", "opts": ["smiles", "learns", "laughs", "leaves"], "ans": 2, "note": "“Laughs” ends in /s/; the others end in /z/.", "unscored": false},
+      {"section": "Pronunciation", "stem": "Choose the word whose -s ending is pronounced differently.", "opts": ["washes", "catches", "boxes", "cookies"], "ans": 3, "note": "“Cookies” ends in /z/; the others end in /ɪz/.", "unscored": false},
+      {"section": "Word stress", "stem": "Choose the word with a different main stress.", "opts": ["donate", "rubbish", "sugar", "garden"], "ans": 0, "note": "“Donate” is stressed on the second syllable.", "unscored": false},
+      {"section": "Word stress", "stem": "Choose the word with a different main stress.", "opts": ["money", "collect", "tutor", "homeless"], "ans": 1, "note": "“Collect” is stressed on the second syllable.", "unscored": false},
+      {"section": "Word stress", "stem": "Choose the word with a different main stress.", "opts": ["delicious", "pancake", "noodles", "boneless"], "ans": 0, "note": "“Delicious” is stressed on the second syllable.", "unscored": false},
+      {"section": "Word stress", "stem": "Choose the word with a different main stress.", "opts": ["enjoy", "protect", "provide", "mineral"], "ans": 3, "note": "“Mineral” is stressed on the first syllable.", "unscored": false},
+      {"section": "Word stress", "stem": "Choose the word with a different main stress.", "opts": ["environment", "community", "recycle", "rubbish"], "ans": 3, "note": "“Rubbish” is stressed on the first syllable.", "unscored": false},
+      {"section": "Word stress", "stem": "Choose the word with a different main stress.", "opts": ["rubbish", "sugar", "donate", "litter"], "ans": 2, "note": "“Donate” is stressed on the second syllable.", "unscored": false},
+      {"section": "Multiple choice", "stem": "He is very rich. He wants to build a house for __________ people.", "opts": ["unkind", "homeless", "rural", "elderly"], "ans": 1, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "There aren't __________ spoons on the table.", "opts": ["much", "few", "any", "some"], "ans": 2, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Her grandmother is old. She wants to live in the __________ to be cared for.", "opts": ["park", "orphanage", "nursing home", "community"], "ans": 2, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "We __________ litter around our school.", "opts": ["pick up", "clean", "donate", "exchange"], "ans": 0, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "I donated some books to the __________ children yesterday.", "opts": ["rich", "kind", "poor", "happy"], "ans": 2, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "We often eat pho with beef or chicken. The meat for pho is __________. It has no bones.", "opts": ["boneless", "tasteless", "delicious", "spicy"], "ans": 0, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "The broth is made by __________ the beef or chicken bones for hours.", "opts": ["stew", "cook", "frying", "stewing"], "ans": 3, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Add two teaspoons __________ sugar to my coffee.", "opts": ["to", "of", "in", "from"], "ans": 1, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Mr. Tam always goes jogging in the park to __________.", "opts": ["make cakes", "buy food", "have fun", "keep fit"], "ans": 3, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Van Cao wrote lots of beautiful songs. He is a big __________ of Vietnam.", "opts": ["writer", "composer", "singer", "player"], "ans": 1, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "There is a very interesting cartoon __________ 8 p.m. on TV tonight.", "opts": ["in", "on", "at", "to"], "ans": 2, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Trinh Cong Son __________ many excellent songs.", "opts": ["spoke", "composed", "did", "collected"], "ans": 1, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Tom: “__________ do you need for this cake?” Mary: “I think five.”", "opts": ["How much egg", "How much egg", "How many egg", "How many eggs"], "ans": 3, "note": "A and B are printed identically; D is the correct grammatical choice.", "unscored": false},
+      {"section": "Multiple choice", "stem": "He wants to build a house for the __________ people.", "opts": ["poor", "homeless", "unkind", "rural"], "ans": 1, "note": "The intended answer appears to be “homeless”; “poor people” can also be grammatical in another context.", "unscored": false},
+      {"section": "Multiple choice", "stem": "Mai likes __________ activities such as planting trees and cleaning in the park.", "opts": ["community", "volunteer", "school", "project"], "ans": 0, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Many old people live in the __________ home to be cared for.", "opts": ["nursing", "orphan", "community", "rural"], "ans": 0, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "My class is having a picnic __________ 8 a.m. __________ Saturday.", "opts": ["on / at", "on / in", "at / on", "at / in"], "ans": 2, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "I __________ books, clothes and toys to poor children once a year.", "opts": ["give", "exchange", "donate", "collect"], "ans": 2, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Last week, the volunteers __________ food and drink to homeless people.", "opts": ["give", "gave", "giving", "gived"], "ans": 1, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "The color of your bag is quite different __________ hers.", "opts": ["from", "to", "in", "of"], "ans": 0, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "You shouldn't eat too __________ fast food. It isn't good for your health.", "opts": ["many", "much", "a few", "a lot"], "ans": 1, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Mai: “Would you like some soup for dinner, Lan?” Lan: “__________. I'd like some noodles.”", "opts": ["Yes, I'd love to.", "No, I'm busy.", "Yes, I do.", "No, thanks!"], "ans": 3, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "A: “What can we do to help the victims?” B: “We can __________ money or donate food and drink.", "opts": ["rising", "raising", "taking", "getting"], "ans": 1, "note": "The intended choice is “raising”, but standard grammar requires “can raise money”.", "unscored": false},
+      {"section": "Multiple choice", "stem": "She wants to works in a __________ to take care of old people.", "opts": ["theater", "museum", "supermarket", "nursing home"], "ans": 3, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "The picture Mona Lisa is a drawing of a __________.", "opts": ["portrait", "photo", "painting", "landscape"], "ans": 0, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "He works as a __________. He doesn't get salary.", "opts": ["volunteer", "singer", "farmer", "nurse"], "ans": 0, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "The flower festival starts __________ 7.30 __________ the park.", "opts": ["at / on", "at / in", "on / in", "in / at"], "ans": 1, "note": null, "unscored": false},
+      {"section": "Multiple choice", "stem": "Hoa: “__________ water do you drink a day?” Nam: “At least two liters.”", "opts": ["How many", "How often", "How much", "How long"], "ans": 2, "note": null, "unscored": false}
+    ];
 
-function makeCard(q,isWritten=false){
- const [n,category,prompt,opts,key]=q;
- const selected=states[n]?.value||"";
- let inner="";
- if(isWritten){
-  inner=`<input class="answer" data-id="${n}" placeholder="Type your answer here…" value="${esc(selected)}">`;
-  inner+=`<div class="answerkey ${keysVisible?"show":""}" id="key-${n}"><b>Suggested answer:</b> ${esc(key)}</div>`;
-  if(checked){inner+=`<div class="feedback manual">Written response — compared against suggested answer.</div>`}
- }else{
-  inner=`<div class="options">${opts.map((o,i)=>`<button class="option ${selected===letters[i]?"selected":""}" data-id="${n}" data-value="${letters[i]}"><span class="letter">${letters[i]}.</span><span>${esc(o)}</span></button>`).join("")}</div>`;
-  if(checked){
-   if(key){
-    const ok=selected===key;
-    inner+=`<div class="feedback ${ok?"good":"bad"}">${!selected?"Not answered.":ok?"Correct.":"Not quite."} ${ok?"":`Expected answer: ${key}.`}</div>`;
-   }else{
-    inner+=`<div class="feedback manual">Manual review item.</div>`;
-   }
-  }
- }
- if(keysVisible && !isWritten && key) inner+=`<div class="answerkey show" id="key-${n}"><b>Answer:</b> ${key}</div>`;
- const passage=passageFor(n);
- const reading=passage?`<details class="reading" ${n>=51?"open":""}><summary>${esc(passage.title)} — view passage</summary><div>${esc(passage.text)}</div></details>`:"";
- return `<article class="card" data-kind="${isWritten?"written":"mc"}" data-id="${n}">
-  <div class="qhead"><span class="num">Q${n}</span><div class="qtitle">${esc(prompt)}</div><span class="type">${esc(category)}</span></div>
-  ${reading}${inner}
- </article>`;
-}
+    const GROUPS = ["Pronunciation", "Word stress", "Multiple choice"];
+    const BIOMES = [
+      {
+        name: "SOUNDWOOD",
+        skyTop: "#499da8", skyBottom: "#93d4c9",
+        sun: "#ffd166", hill1: "#2f6b59", hill2: "#3f8761",
+        platTop: "#62b163", platBody: "#5c4033", platEdge: "#35663e",
+        accent: "#70e1c1", treeColor: "#265c42", isNight: false
+      },
+      {
+        name: "STRESSPEAK",
+        skyTop: "#2f4e78", skyBottom: "#7ba1c7",
+        sun: "#fff1c1", hill1: "#3c5473", hill2: "#557194",
+        platTop: "#dcebf7", platBody: "#4f6275", platEdge: "#2d3b4a",
+        accent: "#ffd166", treeColor: "#2f4d63", isNight: false
+      },
+      {
+        name: "GRAMMARKEEP",
+        skyTop: "#2a1e47", skyBottom: "#7b4361",
+        sun: "#ffd166", hill1: "#2b2540", hill2: "#3e3359",
+        platTop: "#a08f82", platBody: "#4a4354", platEdge: "#272230",
+        accent: "#ffd166", treeColor: "#2b233a", isNight: true
+      }
+    ];
 
-function render(){
- let html="";
- const mc=DATA.mc.filter(q=>filter==="all"||filter==="mc"||(filter==="unanswered"&&!answered(q[0])));
- const wr=DATA.written.filter(q=>filter==="all"||filter==="written"||(filter==="unanswered"&&!answered(q[0])));
- if(mc.length){html+=`<h2 class="section">Part 1–3 · Multiple Choice <small>Questions 1–55</small></h2>`;html+=mc.map(q=>makeCard(q)).join("");}
- if(wr.length){html+=`<h2 class="section">Part 4 · Written Practice <small>Questions 56–83</small></h2>`;html+=wr.map(q=>makeCard(q,true)).join("");}
- if(!html)html='<div class="card">No questions in this view.</div>';
- quiz.innerHTML=html;
- quiz.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{
-  states[b.dataset.id]={value:b.dataset.value};
-  if(checked)checked=false;
-  render();updateStats();
- }));
- quiz.querySelectorAll("input.answer").forEach(inp=>inp.addEventListener("input",()=>{
-  states[inp.dataset.id]={value:inp.value};updateStats();
- }));
- updateStats();
-}
+    const el = id => document.getElementById(id);
+    const canvas = el("game");
+    const ctx = canvas.getContext("2d");
 
-// Developer Autofill Shortcut Button
-document.getElementById("devFillBtn").addEventListener("click", () => {
-  const secret = prompt("Enter developer passcode:");
-  // Change "secret123" to whatever secret word you want
-  if (secret === "secret123") {
-    if (!studentInfo.name) {
-      studentInfo.name = "Test Student (Dev)";
-      studentInfo.group = "Grade 9 Dev";
-      document.getElementById("displayStudentInfo").textContent = `Student: ${studentInfo.name} (${studentInfo.group})`;
-      document.getElementById("userInfoBar").classList.remove("hidden");
+    // Game State
+    let regionIdx = 0;
+    let xp = 0, lives = 5, gems = 0, totalCorrect = 0;
+    let started = false;
+    let pausedForQuiz = false;
+    let activeGate = null;
+    let answeredCurrent = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // World Data
+    let platforms = [];
+    let coins = [];
+    let gates = [];
+    let particles = [];
+    let sparkles = [];
+    let worldWidth = 2000;
+    let camX = 0;
+    let shakeTime = 0;
+    let time = 0;
+
+    // Player Physics
+    const player = {
+      x: 90, y: 120, w: 30, h: 42,
+      vx: 0, vy: 0,
+      onGround: false,
+      facing: 1,
+      walkFrame: 0,
+      castFlash: 0,
+      safeX: 90, safeY: 120
+    };
+
+    const keys = { left: false, right: false, jump: false };
+
+    function getRegionQuestions(g = regionIdx) {
+      return Q.filter(q => q.section === GROUPS[g]);
     }
-    DATA.mc.forEach(q => {
-      const [n, category, promptText, opts, key] = q;
-      states[n] = { value: key || "A" };
+
+    function updateHUD() {
+      el("xp").textContent = xp;
+      el("lives").textContent = lives;
+      el("gems").textContent = gems;
+      const doneCount = gates.filter(gt => gt.cleared).length;
+      const pct = gates.length ? (doneCount / gates.length) * 100 : 0;
+      el("progressBar").style.width = `${pct}%`;
+      document.querySelectorAll(".region-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === regionIdx);
+      });
+    }
+
+    // Audio System (Web Audio Synth + SpeechSynthesis)
+    function tone(freq, dur = 0.12, type = "square", vol = 0.04) {
+      if (!soundEnabled) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function sfx(kind) {
+      if (kind === "jump") { tone(320, 0.09, "square", 0.03); setTimeout(() => tone(480, 0.09, "square", 0.025), 40); }
+      else if (kind === "coin") { tone(880, 0.07, "triangle", 0.05); setTimeout(() => tone(1174, 0.12, "triangle", 0.04), 55); }
+      else if (kind === "correct") { tone(587, 0.09); setTimeout(() => tone(784, 0.11), 80); setTimeout(() => tone(1046, 0.18), 160); }
+      else if (kind === "wrong") { tone(190, 0.18, "sawtooth", 0.035); setTimeout(() => tone(140, 0.22, "sawtooth", 0.03), 100); }
+      else if (kind === "next") { tone(520, 0.08); setTimeout(() => tone(740, 0.1), 60); }
+      else if (kind === "win") { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.2), i * 120)); }
+    }
+
+    function speak(text) {
+      if (!soundEnabled || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = "en-US";
+      u.rate = 0.82;
+      u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Build Level Geometry for Selected Biome
+    function buildRegion(g) {
+      regionIdx = g;
+      const list = getRegionQuestions(g);
+      platforms = [];
+      coins = [];
+      gates = [];
+      particles = [];
+      sparkles = [];
+
+      const baseY = 300;
+      let cursorX = 20;
+
+      // Starting safe ledge
+      platforms.push({ x: cursorX, y: baseY, w: 260, h: 120 });
+      player.x = 90;
+      player.y = baseY - player.h - 2;
+      player.vx = 0;
+      player.vy = 0;
+      player.safeX = player.x;
+      player.safeY = player.y;
+      camX = 0;
+
+      cursorX += 260;
+
+      list.forEach((q, idx) => {
+        // Small gap + stepping stone before each gate
+        const gap = 58 + (idx % 2) * 18;
+        cursorX += gap;
+
+        const stepY = baseY - (idx % 3 === 1 ? 38 : idx % 3 === 2 ? 18 : 0);
+        const stepW = 140;
+        platforms.push({ x: cursorX, y: stepY, w: stepW, h: 28 });
+
+        // Bonus XP coins above stepping stone
+        coins.push({ x: cursorX + 42, y: stepY - 38, got: false });
+        coins.push({ x: cursorX + 94, y: stepY - 56, got: false });
+
+        cursorX += stepW + 52;
+
+        // Main Gate Platform
+        const gatePlatW = 240;
+        const gatePlatY = baseY - (idx % 2 === 1 ? 16 : 0);
+        platforms.push({ x: cursorX, y: gatePlatY, w: gatePlatW, h: 150 });
+
+        gates.push({
+          idx,
+          q,
+          x: cursorX + 110,
+          y: gatePlatY - 76,
+          w: 44,
+          h: 76,
+          cleared: false,
+          correct: false,
+          platX: cursorX,
+          platY: gatePlatY
+        });
+
+        cursorX += gatePlatW;
+      });
+
+      // Finish podium
+      platforms.push({ x: cursorX + 40, y: baseY - 12, w: 240, h: 160 });
+      worldWidth = cursorX + 340;
+
+      // Ambient sparkles
+      for (let i = 0; i < 45; i++) {
+        sparkles.push({
+          x: Math.random() * worldWidth,
+          y: 35 + Math.random() * 210,
+          s: 2 + Math.random() * 3,
+          sp: 0.4 + Math.random() * 0.9
+        });
+      }
+
+      pausedForQuiz = false;
+      activeGate = null;
+      el("quizOverlay").classList.add("hidden");
+      updateHUD();
+    }
+
+    // Spawn burst particles
+    function burst(x, y, color, count = 20) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.5,
+          life: 28 + Math.random() * 22,
+          maxLife: 50,
+          color,
+          size: 3 + Math.random() * 5
+        });
+      }
+    }
+
+    // Open Question Overlay for Gate
+    function openGate(gate) {
+      activeGate = gate;
+      pausedForQuiz = true;
+      answeredCurrent = false;
+      keys.left = keys.right = keys.jump = false;
+
+      const list = getRegionQuestions();
+      el("qRegion").textContent = BIOMES[regionIdx].name;
+      el("qCounter").textContent = `GATE ${gate.idx + 1} / ${list.length}`;
+      el("qStem").textContent = gate.q.stem;
+      el("qAnswers").innerHTML = "";
+
+      gate.q.opts.forEach((opt, j) => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.innerHTML = `<span><b style="color:#ffd166">${"ABCD"[j]}.</b> ${opt}</span><span class="spk" title="Pronounce option">🔊</span>`;
+        btn.addEventListener("click", () => pickAnswer(j));
+        btn.querySelector(".spk").addEventListener("click", ev => {
+          ev.stopPropagation();
+          speak(opt);
+        });
+        el("qAnswers").appendChild(btn);
+      });
+
+      el("qFeedback").textContent = "Choose your answer to shatter the Knowledge Gate!";
+      el("qNote").textContent = gate.q.unscored ? "⚠ Ambiguous item: it will not affect your score or lives." : (gate.q.note || "");
+      el("qNext").disabled = true;
+      const isLastInRegion = gate.idx === list.length - 1;
+      el("qNext").textContent = isLastInRegion ? (regionIdx === 2 ? "FINISH QUEST 🏆" : "NEXT REGION →") : "CONTINUE →";
+
+      el("quizOverlay").classList.remove("hidden");
+    }
+
+    function pickAnswer(choice) {
+      if (answeredCurrent || !activeGate) return;
+      answeredCurrent = true;
+      const q = activeGate.q;
+      const buttons = [...el("qAnswers").children];
+      buttons.forEach(b => b.disabled = true);
+
+      if (q.unscored) {
+        buttons[choice].classList.add("wrong");
+        el("qFeedback").textContent = "Skipped for scoring because this item may have more than one defensible pronunciation. Gate opened!";
+        burst(activeGate.x + 22, activeGate.y + 38, "#ffd166", 18);
+        sfx("next");
+      } else if (choice === q.ans) {
+        buttons[choice].classList.add("correct");
+        xp += 10;
+        gems += 1;
+        totalCorrect += 1;
+        activeGate.correct = true;
+        player.castFlash = 24;
+        burst(activeGate.x + 22, activeGate.y + 38, "#70e1c1", 28);
+        burst(activeGate.x + 22, activeGate.y + 38, "#ffd166", 16);
+        sfx("correct");
+        el("qFeedback").textContent = "✨ Correct! +10 XP & +1 Crystal! " + (q.note || "The Knowledge Gate shatters!");
+      } else {
+        buttons[choice].classList.add("wrong");
+        if (q.ans !== null && buttons[q.ans]) buttons[q.ans].classList.add("correct");
+        lives = Math.max(0, lives - 1);
+        shakeTime = 14;
+        burst(activeGate.x + 22, activeGate.y + 38, "#ff7185", 20);
+        sfx("wrong");
+        el("qFeedback").textContent = "Not quite. The intended answer is " + "ABCD"[q.ans] + ". " + (q.note || "Keep learning!");
+      }
+
+      activeGate.cleared = true;
+      updateHUD();
+      el("qNext").disabled = false;
+    }
+
+    function continueAfterQuiz() {
+      el("quizOverlay").classList.add("hidden");
+      pausedForQuiz = false;
+      const list = getRegionQuestions();
+      if (activeGate && activeGate.idx === list.length - 1) {
+        if (regionIdx < 2) {
+          sfx("next");
+          buildRegion(regionIdx + 1);
+        } else {
+          sfx("win");
+          el("endResult").textContent = `You collected ${gems} crystals and earned ${xp} XP (${totalCorrect} scored questions correct). All 3 regions are restored!`;
+          el("endOverlay").classList.remove("hidden");
+        }
+      } else {
+        // Nudge hero slightly past gate
+        if (activeGate) {
+          player.safeX = activeGate.platX + 180;
+          player.safeY = activeGate.platY - player.h - 2;
+        }
+        sfx("next");
+      }
+      activeGate = null;
+    }
+
+    function jumpToNextGate() {
+      if (!started || pausedForQuiz) return;
+      const target = gates.find(gt => !gt.cleared);
+      if (target) {
+        player.x = target.x - 42;
+        player.y = target.platY - player.h - 2;
+        player.vx = 0;
+        player.vy = 0;
+        openGate(target);
+      }
+    }
+
+    // Canvas Resize
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(320, Math.floor(rect.width));
+      canvas.height = Math.max(300, Math.floor(rect.height));
+    }
+
+    // Physics & Update Loop
+    function update() {
+      time += 0.04;
+      if (shakeTime > 0) shakeTime--;
+      if (player.castFlash > 0) player.castFlash--;
+
+      // Update Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.life--;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      if (!started || pausedForQuiz) return;
+
+      const accel = 0.65;
+      const maxSpd = 4.6;
+      const friction = 0.8;
+      const gravity = 0.56;
+
+      if (keys.left) { player.vx -= accel; player.facing = -1; }
+      if (keys.right) { player.vx += accel; player.facing = 1; }
+      if (!keys.left && !keys.right) player.vx *= friction;
+      player.vx = Math.max(-maxSpd, Math.min(maxSpd, player.vx));
+
+      if (Math.abs(player.vx) > 0.4 && player.onGround) player.walkFrame += 0.22;
+
+      if (keys.jump && player.onGround) {
+        player.vy = -11.4;
+        player.onGround = false;
+        sfx("jump");
+        burst(player.x + player.w / 2, player.y + player.h, "#eaf6f6", 6);
+      }
+
+      player.vy += gravity;
+      player.x += player.vx;
+      player.x = Math.max(12, Math.min(worldWidth - player.w - 12, player.x));
+
+      const prevY = player.y;
+      player.y += player.vy;
+      player.onGround = false;
+
+      // Platform Collision
+      for (const p of platforms) {
+        if (player.x + player.w > p.x + 2 && player.x < p.x + p.w - 2) {
+          if (player.vy >= 0 && prevY + player.h <= p.y + 12 && player.y + player.h >= p.y) {
+            player.y = p.y - player.h;
+            player.vy = 0;
+            player.onGround = true;
+            player.safeX = Math.max(p.x + 8, Math.min(p.x + p.w - player.w - 8, player.x));
+            player.safeY = p.y - player.h - 2;
+          }
+        }
+      }
+
+      // Fall Respawn
+      if (player.y > 460) {
+        player.x = player.safeX;
+        player.y = player.safeY;
+        player.vx = 0;
+        player.vy = 0;
+        shakeTime = 8;
+        sfx("wrong");
+      }
+
+      // Coins
+      for (const c of coins) {
+        if (c.got) continue;
+        const dx = (player.x + player.w / 2) - c.x;
+        const dy = (player.y + player.h / 2) - c.y;
+        if (dx * dx + dy * dy < 28 * 28) {
+          c.got = true;
+          xp += 2;
+          updateHUD();
+          sfx("coin");
+          burst(c.x, c.y, "#ffd166", 9);
+        }
+      }
+
+      // Knowledge Gate Trigger
+      for (const gt of gates) {
+        if (gt.cleared) continue;
+        if (
+          player.x + player.w > gt.x - 10 &&
+          player.x < gt.x + gt.w + 10 &&
+          player.y + player.h > gt.y &&
+          player.y < gt.y + gt.h + 20
+        ) {
+          openGate(gt);
+          break;
+        }
+      }
+
+      // Smooth Camera Follow
+      const targetCam = player.x - canvas.width * 0.32;
+      camX += (Math.max(0, Math.min(worldWidth - canvas.width, targetCam)) - camX) * 0.12;
+    }
+
+    // Draw Pixel Wizard Sprite
+    function drawWizard(x, y, facing, walkFrame, onGround, castFlash) {
+      ctx.save();
+      ctx.translate(Math.round(x + 15), Math.round(y));
+      ctx.scale(facing, 1);
+
+      const bob = onGround ? Math.sin(walkFrame * 2) * 2 : -2;
+      if (castFlash > 0) {
+        ctx.fillStyle = "rgba(112,225,193,0.45)";
+        ctx.beginPath();
+        ctx.arc(0, 20, 28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Robe / Cape
+      ctx.fillStyle = "#2b4d8a";
+      ctx.fillRect(-10, 18 + bob, 20, 18);
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(-10, 32 + bob, 20, 4);
+
+      // Boots
+      const leg = onGround ? Math.sin(walkFrame * 2) * 4 : 3;
+      ctx.fillStyle = "#3a261e";
+      ctx.fillRect(-8 + leg, 36, 7, 6);
+      ctx.fillRect(1 - leg, 36, 7, 6);
+
+      // Face
+      ctx.fillStyle = "#f4cba0";
+      ctx.fillRect(-7, 10 + bob, 14, 9);
+      ctx.fillStyle = "#1a1a2e";
+      ctx.fillRect(2, 13 + bob, 3, 3);
+
+      // Beard
+      ctx.fillStyle = "#e8eef2";
+      ctx.fillRect(-5, 17 + bob, 11, 5);
+
+      // Wizard Hat
+      ctx.fillStyle = "#3f37c9";
+      ctx.fillRect(-14, 8 + bob, 28, 4);
+      ctx.beginPath();
+      ctx.moveTo(-10, 8 + bob);
+      ctx.lineTo(10, 8 + bob);
+      ctx.lineTo(-2, -10 + bob);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(-4, 2 + bob, 4, 4);
+
+      // Staff
+      ctx.fillStyle = "#8a5a44";
+      ctx.fillRect(11, 4 + bob, 4, 34);
+      ctx.fillStyle = "#70e1c1";
+      ctx.beginPath();
+      ctx.arc(13, 3 + bob, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Render Scene
+    function draw() {
+      const b = BIOMES[regionIdx];
+      const w = canvas.width;
+      const h = canvas.height;
+      const offsetY = Math.max(0, h - 380);
+
+      ctx.save();
+      if (shakeTime > 0) {
+        ctx.translate((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 6);
+      }
+
+      // Sky Gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, b.skyTop);
+      sky.addColorStop(1, b.skyBottom);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sun / Moon
+      ctx.fillStyle = b.sun;
+      ctx.beginPath();
+      ctx.arc(w * 0.82, 74, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,209,102,0.22)";
+      ctx.beginPath();
+      ctx.arc(w * 0.82, 74, 44, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Parallax Hills
+      ctx.fillStyle = b.hill1;
+      for (let i = -1; i < 8; i++) {
+        const hx = ((i * 260) - camX * 0.2) % (w + 520);
+        ctx.beginPath();
+        ctx.moveTo(hx - 120, h);
+        ctx.lineTo(hx + 60, h - 180 - (i % 2) * 35);
+        ctx.lineTo(hx + 240, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.fillStyle = b.hill2;
+      for (let i = -1; i < 9; i++) {
+        const hx = ((i * 210) - camX * 0.4) % (w + 420);
+        ctx.beginPath();
+        ctx.arc(hx, h - 20, 130, Math.PI, 0);
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(-Math.round(camX), offsetY);
+
+      // Ambient Sparkles
+      sparkles.forEach(s => {
+        const sy = s.y + Math.sin(time * s.sp + s.x) * 8;
+        ctx.fillStyle = "rgba(255,255,220,0.45)";
+        ctx.fillRect(s.x, sy, s.s, s.s);
+      });
+
+      // Platforms
+      for (const p of platforms) {
+        if (p.x + p.w < camX - 60 || p.x > camX + w + 60) continue;
+        ctx.fillStyle = b.platBody;
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+        ctx.fillStyle = b.platTop;
+        ctx.fillRect(p.x - 2, p.y, p.w + 4, 14);
+        ctx.fillStyle = b.platEdge;
+        ctx.fillRect(p.x, p.y + 14, p.w, 5);
+        // Brick / grass pixel details
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        for (let bx = p.x + 12; bx < p.x + p.w - 16; bx += 32) {
+          ctx.fillRect(bx, p.y + 26, 18, 6);
+        }
+      }
+
+      // Coins
+      for (const c of coins) {
+        if (c.got || c.x < camX - 30 || c.x > camX + w + 30) continue;
+        const cy = c.y + Math.sin(time * 2.2 + c.x) * 5;
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath();
+        ctx.arc(c.x, cy, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fff3b0";
+        ctx.beginPath();
+        ctx.arc(c.x - 2, cy - 2, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Knowledge Gates (Crystal Guardians)
+      for (const gt of gates) {
+        if (gt.cleared || gt.x < camX - 80 || gt.x > camX + w + 80) continue;
+        const pulse = Math.sin(time * 2.5 + gt.idx) * 6;
+
+        // Aura
+        ctx.fillStyle = "rgba(112,225,193,0.22)";
+        ctx.beginPath();
+        ctx.arc(gt.x + gt.w / 2, gt.y + 38 + pulse, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crystal diamond
+        ctx.fillStyle = b.accent;
+        ctx.beginPath();
+        ctx.moveTo(gt.x + gt.w / 2, gt.y + pulse);
+        ctx.lineTo(gt.x + gt.w, gt.y + 34 + pulse);
+        ctx.lineTo(gt.x + gt.w / 2, gt.y + 72 + pulse);
+        ctx.lineTo(gt.x, gt.y + 34 + pulse);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Badge number
+        ctx.fillStyle = "#10202c";
+        ctx.font = "bold 14px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(String(gt.idx + 1), gt.x + gt.w / 2, gt.y + 39 + pulse);
+      }
+
+      // Player
+      drawWizard(player.x, player.y, player.facing, player.walkFrame, player.onGround, player.castFlash);
+
+      // Particles
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // Input Binding
+    window.addEventListener("keydown", e => {
+      if (["ArrowLeft", "ArrowRight", "ArrowUp", "Space", " "].includes(e.key)) e.preventDefault();
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") keys.jump = true;
     });
-    DATA.written.forEach(q => {
-      const [n, category, promptText, key] = q;
-      states[n] = { value: key || "Sample answer" };
+    window.addEventListener("keyup", e => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") keys.jump = false;
     });
-    render();
-    alert("⚡ Developer mode: All 83 questions auto-filled! You can now test 'Submit & Send Results'.");
-  } else if (secret !== null) {
-    alert("Incorrect passcode.");
-  }
-});
 
-// Submit and send results to Google Apps Script
-document.getElementById("checkBtn").addEventListener("click",()=>{
- checked=true;keysVisible=false;render();
- let correct=0,gradable=0,manual=0;
- DATA.mc.forEach(q=>{if(q[4]){gradable++;if(states[q[0]]?.value===q[4])correct++;}else manual++;});
- 
- document.getElementById("result").classList.remove("hidden");
- document.getElementById("result").innerHTML=`<strong>Score: ${correct} / ${gradable}</strong><br>Auto-graded multiple choice completed. Submitting answers to teacher...`;
- 
- const payload = {
-   name: studentInfo.name,
-   class: studentInfo.group,
-   score: `${correct} / ${gradable}`,
-   answers: states
- };
+    function bindHold(btn, prop) {
+      const on = e => { e.preventDefault(); keys[prop] = true; btn.classList.add("pressed"); };
+      const off = e => { e.preventDefault(); keys[prop] = false; btn.classList.remove("pressed"); };
+      btn.addEventListener("mousedown", on);
+      btn.addEventListener("mouseup", off);
+      btn.addEventListener("mouseleave", off);
+      btn.addEventListener("touchstart", on, { passive: false });
+      btn.addEventListener("touchend", off, { passive: false });
+      btn.addEventListener("touchcancel", off, { passive: false });
+    }
+    bindHold(el("btnLeft"), "left");
+    bindHold(el("btnRight"), "right");
+    bindHold(el("btnJump"), "jump");
 
- const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzCAnXQUclKHFTWylm1zXzMJoYUYLJ1NLi8yt5YPRZpa_Rj0ksNhYkHwPCZR-DK5nuo/exec";
+    // UI Controls
+    el("startBtn").addEventListener("click", () => {
+      started = true;
+      el("startOverlay").classList.add("hidden");
+      sfx("next");
+    });
 
- if(WEB_APP_URL && WEB_APP_URL !== "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE") {
-   fetch(WEB_APP_URL, {
-     method: "POST",
-     mode: "no-cors",
-     headers: { "Content-Type": "application/json" },
-     body: JSON.stringify(payload)
-   }).then(() => {
-     document.getElementById("result").innerHTML=`<strong>Score: ${correct} / ${gradable}</strong><br>✅ Your results have been successfully sent to your teacher!`;
-   }).catch(err => {
-     document.getElementById("result").innerHTML=`<strong>Score: ${correct} / ${gradable}</strong><br>⚠️ Could not automatically send results. Please check your network.`;
-   });
- } else {
-   document.getElementById("result").innerHTML=`<strong>Score: ${correct} / ${gradable}</strong><br>ℹ️ Quiz graded locally!`;
- }
+    el("soundToggle").addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      el("soundToggle").textContent = soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+      el("soundToggle").setAttribute("aria-pressed", String(soundEnabled));
+      if (!soundEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
 
- document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
-});
+    el("speakQ").addEventListener("click", () => {
+      if (activeGate) speak(activeGate.q.stem);
+    });
 
-document.getElementById("revealBtn").addEventListener("click",()=>{keysVisible=!keysVisible;render();});
-document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Clear all your answers and restart?")){Object.keys(states).forEach(k=>delete states[k]);checked=false;keysVisible=false;document.getElementById("result").classList.add("hidden");render();}});
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");filter=t.dataset.filter;render();
-}));
-</script>
+    el("qNext").addEventListener("click", continueAfterQuiz);
+    el("quickGateBtn").addEventListener("click", jumpToNextGate);
+
+    el("playAgainBtn").addEventListener("click", () => {
+      xp = 0; lives = 5; gems = 0; totalCorrect = 0;
+      el("endOverlay").classList.add("hidden");
+      started = true;
+      buildRegion(0);
+      sfx("next");
+    });
+
+    document.querySelectorAll(".region-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!started) {
+          started = true;
+          el("startOverlay").classList.add("hidden");
+        }
+        el("endOverlay").classList.add("hidden");
+        buildRegion(Number(btn.dataset.g));
+        sfx("next");
+      });
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    window.onload = () => {
+      resizeCanvas();
+      buildRegion(0);
+      loop();
+    };
+  </script>
 </body>
 </html>
