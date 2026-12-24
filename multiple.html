@@ -399,6 +399,10 @@
           <p>Run, jump, and collect bonus XP stars across <b>Soundwood</b>, <b>Stresspeak</b>, and <b>Grammarkeep</b>. Shatter every glowing <b>Knowledge Gate</b> by answering all 41 English practice challenges!</p>
           <p style="font-size:12px;color:#ffe0a3;">Controls: <b>A/D</b> or <b>←/→</b> to run · <b>W/↑/Space</b> to jump · On-screen buttons supported</p>
           <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;">
+  <input id="studentName" type="text" placeholder="Your Name" style="padding:8px 10px;border-radius:8px;border:2px solid #496573;background:#10202c;color:#f5f0dc;font:inherit;width:180px;">
+  <input id="studentClass" type="text" placeholder="Class (e.g. 6A)" style="padding:8px 10px;border-radius:8px;border:2px solid #496573;background:#10202c;color:#f5f0dc;font:inherit;width:150px;">
+</div>
             <button class="primary" id="startBtn">▶ START ADVENTURE</button>
           </div>
           <p style="font-size:12px;margin-top:12px;">41 questions · Pronunciation · Word stress · Multiple choice</p>
@@ -427,13 +431,14 @@
       </div>
 
       <!-- End Overlay -->
-      <div class="overlay hidden" id="endOverlay">
-        <div class="card center">
-          <h1>🏆 QUEST COMPLETE!</h1>
-          <p id="endResult"></p>
-          <button class="primary" id="playAgainBtn" style="margin-top:10px;">↻ PLAY AGAIN</button>
-        </div>
-      </div>
+     <div class="overlay hidden" id="endOverlay">
+  <div class="card center">
+    <h1>🏆 QUEST COMPLETE!</h1>
+    <p id="endResult"></p>
+    <p id="resultStatus" style="margin-top:10px;font-size:13px;color:#70e1c1;"></p>
+    <button class="primary" id="playAgainBtn" style="margin-top:10px;">↻ PLAY AGAIN</button>
+  </div>
+</div>
     </div>
 
     <div class="touch-controls">
@@ -566,6 +571,7 @@ async function syncMultipleResult(score, total, log = [], studentName = "", stud
     // Game State
     let regionIdx = 0;
     let xp = 0, lives = 5, gems = 0, totalCorrect = 0;
+    let answerLog = [];
     let started = false;
     let pausedForQuiz = false;
     let activeGate = null;
@@ -817,6 +823,11 @@ async function syncMultipleResult(score, total, log = [], studentName = "", stud
       }
 
       activeGate.cleared = true;
+      answerLog.push({
+  selected: q.opts[choice],
+  correct: q.ans !== null ? q.opts[q.ans] : "UNSCORED",
+  ok: !q.unscored && choice === q.ans
+});
       updateHUD();
       el("qNext").disabled = false;
     }
@@ -831,8 +842,15 @@ async function syncMultipleResult(score, total, log = [], studentName = "", stud
           buildRegion(regionIdx + 1);
         } else {
           sfx("win");
-          el("endResult").textContent = `You collected ${gems} crystals and earned ${xp} XP (${totalCorrect} scored questions correct). All 3 regions are restored!`;
-          el("endOverlay").classList.remove("hidden");
+el("endResult").textContent = `You collected ${gems} crystals and earned ${xp} XP (${totalCorrect} scored questions correct). All 3 regions are restored!`;
+el("endOverlay").classList.remove("hidden");
+syncMultipleResult(
+  totalCorrect,
+  Q.length,
+  answerLog,
+  el("studentName")?.value || "",
+  el("studentClass")?.value || ""
+);
         }
       } else {
         // Nudge hero slightly past gate
@@ -1216,6 +1234,8 @@ async function syncMultipleResult(score, total, log = [], studentName = "", stud
 
     el("playAgainBtn").addEventListener("click", () => {
       xp = 0; lives = 5; gems = 0; totalCorrect = 0;
+      answerLog = [];
+      if (el("resultStatus")) el("resultStatus").textContent = "";
       el("endOverlay").classList.add("hidden");
       started = true;
       buildRegion(0);
