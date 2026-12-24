@@ -449,6 +449,46 @@
   </main>
 
   <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCAnXQUclKHFTWylm1zXzMJoYUYLJ1NLi8yt5YPRZpa_Rj0ksNhYkHwPCZR-DK5nuo/exec";
+
+async function syncMultipleResult(score, total, log = [], studentName = "", studentClass = "") {
+  const statusEl = document.getElementById("resultStatus"); // change ID if yours differs
+  if (statusEl) statusEl.textContent = "Sending result to teacher's email...";
+
+  // Matches Code.gs: answers["1"].value, answers["2"].value, ...
+  const answers = {};
+  log.forEach((entry, idx) => {
+    answers[String(idx + 1)] = {
+      value: entry.selected || entry.a || "",
+      expected: entry.correct || entry.w || "",
+      ok: Boolean(entry.ok)
+    };
+  });
+
+  const payload = {
+    mode: "multiple",
+    name: studentName.trim() || "Unknown Student",
+    class: studentClass.trim() || "Multiple Choice",
+    score: `${score}/${total}`,
+    answers
+  };
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (statusEl) {
+      statusEl.textContent = (data.ok || data.status === "success")
+        ? "Result sent to teacher's email!"
+        : "Could not send: " + (data.error || "unknown error");
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "Offline or blocked sync — check your connection.";
+  }
+}
     // EXACT 41 English Practice Questions (verbatim)
     const Q = [
       {"section": "Pronunciation", "stem": "Choose the word whose -ed ending is pronounced differently.", "opts": ["cooked", "grilled", "shaped", "jumped"], "ans": 1, "note": "“Grilled” ends in /d/; the others end in /t/.", "unscored": false},
