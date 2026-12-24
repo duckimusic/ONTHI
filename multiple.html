@@ -358,6 +358,59 @@
   </style>
 </head>
 <body>
+  <button
+  type="button"
+  id="skipToEndBtn"
+  style="position:fixed;bottom:14px;right:14px;z-index:9998;cursor:pointer;border:1px solid #ffd166;border-radius:999px;padding:10px 16px;font-weight:900;font-size:13px;background:#10202c;color:#ffd166;box-shadow:0 10px 30px rgba(0,0,0,0.55)"
+>Skip to End ⏭</button>
+<script>
+(() => {
+  const SKIP_CODE = "DUCKI-SKIP"; // Change to your own passcode
+
+  document.getElementById("skipToEndBtn").onclick = () => {
+    const entered = window.prompt("Enter skip code:");
+    if (entered === null) return;
+    if (entered.trim().toUpperCase() !== SKIP_CODE.toUpperCase()) {
+      alert("Wrong code");
+      return;
+    }
+
+    const scoredCount = Q.filter(item => !item.unscored && item.ans !== null).length;
+    totalCorrect = scoredCount;
+    gems = scoredCount;
+    xp = scoredCount * 10;
+
+    answerLog = Q.map(item => {
+      const isUnscored = Boolean(item.unscored || item.ans === null);
+      const chosen = isUnscored ? item.opts[0] : item.opts[item.ans];
+      return {
+        selected: chosen,
+        correct: isUnscored ? "UNSCORED" : item.opts[item.ans],
+        ok: !isUnscored
+      };
+    });
+
+    regionIdx = GROUPS.length - 1;
+    pausedForQuiz = true;
+    activeGate = null;
+    el("quizOverlay").classList.add("hidden");
+    el("startOverlay").classList.add("hidden");
+    updateHUD();
+
+    el("endResult").textContent = `You collected ${gems} crystals and earned ${xp} XP (${totalCorrect} scored questions correct). All 3 regions are restored!`;
+    el("endOverlay").classList.remove("hidden");
+    sfx("win");
+
+    syncMultipleResult(
+      totalCorrect,
+      Q.length,
+      answerLog,
+      el("studentName")?.value || "",
+      el("studentClass")?.value || ""
+    );
+  };
+})();
+</script>
   <main>
     <header>
       <div class="logo">⚔ GRAMMAR QUEST: PLATFORMER</div>
