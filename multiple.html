@@ -508,6 +508,7 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCAnXQUclKHFTWylm1zXzMJoYUYLJ1NLi8yt5YPRZpa_Rj0ksNhYkHwPCZR-DK5nuo/exec";
+    const PERFECT_VIDEO_URL = "https://www.youtube.com/watch?v=f1N5lZw7e78";
 
 async function syncMultipleResult(score, total, log = [], studentName = "", studentClass = "") {
   const statusEl = document.getElementById("resultStatus"); // change ID if yours differs
@@ -552,8 +553,7 @@ async function syncMultipleResult(score, total, log = [], studentName = "", stud
       {"section": "Pronunciation", "stem": "Choose the word whose -ed ending is pronounced differently.", "opts": ["cooked", "grilled", "shaped", "jumped"], "ans": 1, "note": "“Grilled” ends in /d/; the others end in /t/.", "unscored": false},
       {"section": "Pronunciation", "stem": "Choose the word whose -ed ending is pronounced differently.", "opts": ["looked", "kissed", "called", "stopped"], "ans": 2, "note": "“Called” ends in /d/; the others end in /t/.", "unscored": false},
       {"section": "Pronunciation", "stem": "Choose the word whose -ed ending is pronounced differently.", "opts": ["invited", "loved", "used", "cleaned"], "ans": 0, "note": "“Invited” ends in /ɪd/; the others normally end in /d/.", "unscored": false},
-      {"section": "Pronunciation", "stem": "Choose the word whose underlined letter is pronounced differently.", "opts": ["popular", "home", "before", "doctor"], "ans": null, "note": "This item may be ambiguous: “home” and “before” can have different vowel sounds from the other choices, depending on accent and the exact underlined letter.", "unscored": true},
-      {"section": "Pronunciation", "stem": "Choose the word whose underlined part is pronounced differently.", "opts": ["brush", "push", "ensure", "refuse"], "ans": 3, "note": "The final s in “refuse” is /z/; the highlighted sounds in the others are /ʃ/.", "unscored": false},
+{"section": "Pronunciation", "stem": "Choose the word whose underlined letter is pronounced differently.", "opts": ["popular", "home", "before", "doctor"], "ans": 1, "note": "“Home” is the intended answer.", "unscored": false},      {"section": "Pronunciation", "stem": "Choose the word whose underlined part is pronounced differently.", "opts": ["brush", "push", "ensure", "refuse"], "ans": 3, "note": "The final s in “refuse” is /z/; the highlighted sounds in the others are /ʃ/.", "unscored": false},
       {"section": "Pronunciation", "stem": "Choose the word whose -s ending is pronounced differently.", "opts": ["smiles", "learns", "laughs", "leaves"], "ans": 2, "note": "“Laughs” ends in /s/; the others end in /z/.", "unscored": false},
       {"section": "Pronunciation", "stem": "Choose the word whose -s ending is pronounced differently.", "opts": ["washes", "catches", "boxes", "cookies"], "ans": 3, "note": "“Cookies” ends in /z/; the others end in /ɪz/.", "unscored": false},
       {"section": "Word stress", "stem": "Choose the word with a different main stress.", "opts": ["donate", "rubbish", "sugar", "garden"], "ans": 0, "note": "“Donate” is stressed on the second syllable.", "unscored": false},
@@ -897,15 +897,24 @@ async function syncMultipleResult(score, total, log = [], studentName = "", stud
           sfx("win");
 el("endResult").textContent = `You collected ${gems} crystals and earned ${xp} XP (${totalCorrect} scored questions correct). All 3 regions are restored!`;
 el("endOverlay").classList.remove("hidden");
+const scoredCount = Q.filter(item => !item.unscored && item.ans !== null).length;
+const isPerfect = totalCorrect === scoredCount;
 syncMultipleResult(
   totalCorrect,
   Q.length,
   answerLog,
   el("studentName")?.value || "",
   el("studentClass")?.value || ""
-);
-        }
-      } else {
+).finally(() => {
+  if (isPerfect) {
+    if (el("resultStatus")) {
+      el("resultStatus").textContent = "Perfect score! Opening reward video...";
+    }
+    setTimeout(() => {
+      window.location.href = PERFECT_VIDEO_URL;
+    }, 1500);
+  }
+});
         // Nudge hero slightly past gate
         if (activeGate) {
           player.safeX = activeGate.platX + 180;
