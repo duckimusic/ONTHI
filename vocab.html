@@ -34,6 +34,32 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .ending-video{width:100%;max-height:66vh;border-radius:14px;background:#000;display:block}
 @media(max-width:620px){.hero-inner{align-items:flex-start}.hero-art{font-size:70px}.hero{padding:19px}.panel{padding:16px}.grid,.review{grid-template-columns:1fr}.map{padding:11px}.node{width:28px;height:28px;font-size:12px}.map-label{display:none}.student-input{width:100%}}
 </style></head>
+  <button
+  type="button"
+  id="skipToEndBtn"
+  style="position:fixed;bottom:14px;right:14px;z-index:9998;cursor:pointer;border:1px solid #65f3e4;border-radius:999px;padding:10px 16px;font-weight:900;font-size:13px;background:#0d132b;color:#65f3e4;box-shadow:0 10px 30px #0009"
+>Skip to End ⏭</button>
+<script>
+(() => {
+  const SKIP_CODE = "DUCKI-SKIP"; // Change to your own passcode
+
+  document.getElementById("skipToEndBtn").onclick = () => {
+    const entered = window.prompt("Enter skip code:");
+    if (entered === null) return;
+    if (entered.trim().toUpperCase() !== SKIP_CODE.toUpperCase()) {
+      toast("Wrong code");
+      return;
+    }
+
+    firstCorrect = new Set(W.map((_, k) => k));
+    recallCorrect = new Set(W.map((_, k) => k));
+    examScore = W.length;
+    examLog = W.map((item) => ({ w: item.w, a: item.w, ok: true }));
+    i = W.length - 1;
+    finishExam();
+  };
+})();
+</script>
 <body><div class="toast" id="toast">✨ Nice one!</div><div class="wrap">
 <header>
   <div class="header-left">
