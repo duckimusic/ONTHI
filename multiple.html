@@ -895,26 +895,30 @@ async function syncMultipleResult(score, total, log = [], studentName = "", stud
           buildRegion(regionIdx + 1);
         } else {
           sfx("win");
-el("endResult").textContent = `You collected ${gems} crystals and earned ${xp} XP (${totalCorrect} scored questions correct). All 3 regions are restored!`;
-el("endOverlay").classList.remove("hidden");
-const scoredCount = Q.filter(item => !item.unscored && item.ans !== null).length;
-const isPerfect = totalCorrect === scoredCount;
-syncMultipleResult(
-  totalCorrect,
-  Q.length,
-  answerLog,
-  el("studentName")?.value || "",
-  el("studentClass")?.value || ""
-).finally(() => {
-  if (isPerfect) {
-    if (el("resultStatus")) {
-      el("resultStatus").textContent = "Perfect score! Opening reward video...";
-    }
-    setTimeout(() => {
-      window.location.href = PERFECT_VIDEO_URL;
-    }, 1500);
-  }
-});
+          el("endResult").textContent = `You collected ${gems} crystals and earned ${xp} XP (${totalCorrect} scored questions correct). All 3 regions are restored!`;
+          el("endOverlay").classList.remove("hidden");
+          const scoredCount = Q.filter(item => !item.unscored && item.ans !== null).length;
+          const isPerfect = totalCorrect === scoredCount;
+          Promise.resolve(
+            syncMultipleResult(
+              totalCorrect,
+              Q.length,
+              answerLog,
+              el("studentName")?.value || "",
+              el("studentClass")?.value || ""
+            )
+          ).finally(() => {
+            if (isPerfect && typeof PERFECT_VIDEO_URL === "string" && PERFECT_VIDEO_URL.startsWith("http")) {
+              if (el("resultStatus")) {
+                el("resultStatus").textContent = "Perfect score! Opening reward video...";
+              }
+              setTimeout(() => {
+                window.location.href = PERFECT_VIDEO_URL;
+              }, 1500);
+            }
+          });
+        }
+      } else {
         // Nudge hero slightly past gate
         if (activeGate) {
           player.safeX = activeGate.platX + 180;
